@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface": "#dae3f1", "outline-variant": "#3c4947", "surface-tint": "#4fdbc8", "primary": "#4fdbc8", "secondary": "#4edea3", "surface-bright": "#313a45", "on-error": "#690005", "secondary-fixed-dim": "#4edea3", "tertiary-fixed": "#ffdadb", "on-primary-fixed-variant": "#005048", "secondary-fixed": "#6ffbbe", "inverse-primary": "#006b5f", "on-tertiary-container": "#7a0022", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#92002a", "outline": "#859490", "tertiary-container": "#ff7b88", "on-tertiary-fixed": "#40000d", "inverse-surface": "#dae3f1", "background": "#0b141e", "primary-container": "#14b8a6", "on-tertiary": "#67001b", "surface-container-high": "#222b35", "error-container": "#93000a", "on-secondary-container": "#00311f", "on-secondary-fixed-variant": "#005236", "tertiary": "#ffb2b7", "on-primary-fixed": "#00201c", "surface-container-low": "#131c26", "on-primary-container": "#00423b", "surface-container-highest": "#2d3640", "on-error-container": "#ffdad6", "tertiary-fixed-dim": "#ffb2b7", "secondary-container": "#00a572", "on-background": "#dae3f1", "on-secondary-fixed": "#002113", "on-secondary": "#003824", "on-surface-variant": "#bbcac6", "inverse-on-surface": "#28313c", "surface-container": "#17202a", "surface": "#0b141e", "primary-fixed-dim": "#4fdbc8", "surface-dim": "#0b141e", "primary-fixed": "#71f8e4", "surface-variant": "#2d3640", "on-primary": "#003731", "surface-container-lowest": "#060f18" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-xl": "2.25rem", "margin": "1.25rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1rem" }, fontFamily: { "headline-md": ["Manrope"], "label-sm": ["Hanken Grotesk"], "label-lg": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "headline-sm": ["Manrope"], "headline-lg-mobile": ["Manrope"], "label-md": ["Hanken Grotesk"], "headline-xl": ["Manrope"], "body-sm": ["Hanken Grotesk"], "headline-xl-mobile": ["Manrope"], "headline-lg": ["Manrope"] }, fontSize: { "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; background-color: #0b141e; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.25)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="text-primary font-headline-md tracking-tight font-bold">One</span><span class="text-on-surface-variant font-headline-sm">Vault</span></div><div class="flex items-center gap-space-xs"><button aria-label="Arama Yap" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Bildirimler" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs shadow-[0_0_12px_rgba(79,219,200,0.3)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><section class="px-margin pt-space-md pb-space-sm"><h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight leading-tight select-none">Ana Sayfa</h1></section><div class="flex flex-col w-full">
+<!-- Ergonomic One UI Top Greeting & Large Title Zone -->
+<section class="px-margin pt-space-xs pb-space-lg flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">18 Mart Salı • Kasa Güvenli</span>
+<div class="flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-surface-container-high">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-primary">Vault Korumalı</span>
+</div>
+</div>
+<div class="pt-space-xs">
+<p class="text-body-md font-body-md text-on-surface-variant">Hoş Geldiniz,</p>
+<h2 class="text-headline-xl-mobile font-headline-xl-mobile text-on-surface tracking-tight font-bold">Finansım</h2>
+</div>
+<!-- Visual Anchor: Discretion & Vault Mood Image -->
+<div class="relative w-full h-28 rounded-xl overflow-hidden shadow-sm mt-space-xs">
+<div class="w-full h-full bg-cover bg-center" data-alt="Minimalist dark architectural vault texture with deep charcoal matte slate, brushed obsidian metal plates, and razor-thin ambient neon teal cybernetic light lines softly glowing. Atmospheric, ultra-luxurious, cinematic quiet wealth mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA_v8nDgqZDErwuZHhI4_BQRjRyEoPeIEFlQIRSU5TIVRAtYl31uli7i282h7z2a5VkTHmF901KY65Lvh4GSM5yPMArYO3Acc62a7ulOnpI66iUqO7zPAacxZb36iJ27vSpCf5VHfHtdfKGdRFxOiXXtkIYkPbD2PhKNx--Pf1vhpOC_o0_VI3-lemSmFhK4AYGG_GSkRu5bu16uIMtpn9x702jvTAe_UzORl54AYjO')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-transparent"></div>
+<div class="absolute inset-y-0 left-0 p-space-md flex flex-col justify-center max-w-[70%]">
+<span class="text-label-sm font-label-sm text-primary uppercase font-bold tracking-widest">Özel Servet Alanı</span>
+<p class="text-body-sm font-body-sm text-on-surface font-medium leading-snug mt-0.5">Varlıkların ve nakit akışın sadece sana özel kalsın.</p>
+</div>
+</div>
+</section>
+<!-- Strict Privacy Shield Notification Card -->
+<section class="px-margin mb-space-lg">
+<div class="w-full p-space-md rounded-xl bg-surface-container-low shadow-sm flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center shrink-0 shadow-inner">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0 flex-1">
+<div class="flex items-center gap-space-xs">
+<span class="text-label-lg font-label-lg text-on-surface font-semibold">Finansal Gizlilik Aktif</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">visibility_off</span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant leading-relaxed">
+          Bakiye, birikim ve toplamlar ekranda gizlenmiştir. Kapsamlı döküm ve dönemsel hesaplamalar yalnızca 
+          <span class="text-primary font-medium">Analiz</span> sekmesinde şifreli olarak görüntülenir.
+        </p>
+</div>
+</div>
+</section>
+<!-- Primary One UI Action Zone (Lower reachable interaction zone) -->
+<section class="px-margin mb-space-xl flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Hızlı İşlemler</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Dokun ve Kaydet</span>
+</div>
+<!-- 1. Gelir Ekle Kartı (Emerald Accent) -->
+<button class="group w-full p-space-lg rounded-xl bg-surface-container-low text-left shadow-md transition-all active:scale-[0.98] hover:bg-surface-container flex items-center justify-between relative overflow-hidden" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-13 h-13 w-12 h-12 rounded-xl bg-secondary-container/20 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-secondary text-[26px]">arrow_downward_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">Gelir Ekle</span>
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-container/30 text-secondary text-label-sm font-label-sm font-semibold">+Giriş</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate mt-0.5">Maaş, ek gelir, tahsilat girişi yap</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:text-secondary group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+</button>
+<!-- 2. Gider Ekle Kartı (Coral Accent) -->
+<button class="group w-full p-space-lg rounded-xl bg-surface-container-low text-left shadow-md transition-all active:scale-[0.98] hover:bg-surface-container flex items-center justify-between relative overflow-hidden" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-tertiary text-[26px]">arrow_upward_alt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">Gider Ekle</span>
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-container/30 text-tertiary text-label-sm font-label-sm font-semibold">-Çıkış</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate mt-0.5">Market, fatura, kira harcaması kaydet</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:text-tertiary group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+</button>
+<!-- 3. Birikim Ekle Kartı (Turquoise Accent) -->
+<button class="group w-full p-space-lg rounded-xl bg-surface-container-low text-left shadow-md transition-all active:scale-[0.98] hover:bg-surface-container flex items-center justify-between relative overflow-hidden" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center shrink-0 shadow-sm transition-transform group-hover:scale-105">
+<span class="material-symbols-outlined text-primary text-[26px]">savings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight">Birikim Ekle</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-container/30 text-primary text-label-sm font-label-sm font-semibold">Varlık</span>
+</div>
+<span class="text-body-sm font-body-sm text-on-surface-variant truncate mt-0.5">Nakit, altın, döviz, borsa birikimi ekle</span>
+</div>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:text-primary group-hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</div>
+</button>
+</section>
+<!-- Quick Access Tray (Hızlı Erişim Menü Alanı) -->
+<section class="px-margin mb-space-xl">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Hızlı Erişim</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">One UI Araçlar</span>
+</div>
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Geçmiş Kayıtlar -->
+<button class="flex flex-col items-center justify-center p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all text-center gap-space-xs shadow-sm" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface font-medium leading-tight">Geçmiş Kayıtlar</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Tüm Liste</span>
+</button>
+<!-- Dönemsel Analiz -->
+<button class="flex flex-col items-center justify-center p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all text-center gap-space-xs shadow-sm" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-secondary shadow-inner">
+<span class="material-symbols-outlined text-[20px]">date_range</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface font-medium leading-tight">Dönemsel Analiz</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Özel Hesapla</span>
+</button>
+<!-- Veri Dışa Aktarma -->
+<button class="flex flex-col items-center justify-center p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container active:scale-95 transition-all text-center gap-space-xs shadow-sm" type="button">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant shadow-inner">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+</div>
+<span class="text-label-lg font-label-lg text-on-surface font-medium leading-tight">Dışa Aktar</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">CSV • JSON</span>
+</button>
+</div>
+</section>
+<!-- Recent Entries Preview (Privacy Protected, Zero Financial Totals) -->
+<section class="px-margin mb-space-md">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="text-headline-sm font-headline-sm text-on-surface tracking-tight">Son Hareketler</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">lock</span>
+</div>
+<button class="text-label-md font-label-md text-primary hover:underline" type="button">Tümünü Gör</button>
+</div>
+<div class="flex flex-col rounded-xl bg-surface-container-low overflow-hidden shadow-sm">
+<!-- Item 1: Gider Kaydı -->
+<div class="p-space-md flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-9 h-9 rounded-full bg-tertiary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary text-[18px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md text-on-surface font-medium truncate">Market Alışverişi</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Temel İhtiyaç • Dün, 19:42</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-highest text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="text-label-sm font-label-sm tracking-widest font-mono">••••••</span>
+</div>
+</div>
+<!-- Spacer Line -->
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 2: Gelir Kaydı -->
+<div class="p-space-md flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-9 h-9 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[18px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md text-on-surface font-medium truncate">Maaş Ödemesi</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Ana Gelir • 15 Mart</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-highest text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="text-label-sm font-label-sm tracking-widest font-mono">••••••</span>
+</div>
+</div>
+<!-- Spacer Line -->
+<div class="h-[1px] bg-surface-container-high mx-space-md"></div>
+<!-- Item 3: Birikim Kaydı -->
+<div class="p-space-md flex items-center justify-between hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]">toll</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md text-on-surface font-medium truncate">Gram Altın Alımı</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Emtia • 12 Mart</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-surface-container-highest text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="text-label-sm font-label-sm tracking-widest font-mono">••••••</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Modal / Quick Sheet Script (One UI Haptic Feel) -->
+<script>
+    document.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Visual micro-feedback for One UI tactile response
+        btn.classList.add('brightness-125');
+        setTimeout(() => btn.classList.remove('brightness-125'), 180);
+      });
+    });
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-low/90 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]" data-active-classes="text-primary font-semibold [&amp;&gt;.tab-indicator]:bg-primary-container/20 [&amp;&gt;.tab-indicator&gt;.tab-icon]:text-primary [&amp;&gt;.tab-indicator]:w-14 [&amp;&gt;.tab-indicator]:shadow-[0_0_16px_rgba(20,184,166,0.25)]"><div class="flex items-center justify-around h-16 px-space-xs max-w-lg mx-auto"><a aria-current="page" class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full transition-all select-none text-primary font-semibold [&amp;&gt;.tab-indicator]:bg-primary-container/20 [&amp;&gt;.tab-indicator&gt;.tab-icon]:text-primary [&amp;&gt;.tab-indicator]:w-14 [&amp;&gt;.tab-indicator]:shadow-[0_0_16px_rgba(20,184,166,0.25)]" data-path="ana-sayfa" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">grid_view</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Ana Sayfa</span></a><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="kayitlar" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">history</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Kayıtlar</span></a><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="analiz" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">bar_chart_4_bars</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Analiz</span></a><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="ayarlar" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">tune</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Ayarlar</span></a></div></nav></body></html>

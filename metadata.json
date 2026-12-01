@@ -1,0 +1,6 @@
+{
+  "name": "OneVault",
+  "description": "Gizlilik odaklı çevrimdışı kişisel finans, gelir-gider ve birikim kasası uygulaması.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

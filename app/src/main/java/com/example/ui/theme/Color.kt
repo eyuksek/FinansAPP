@@ -1,0 +1,91 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Dark Theme Palette (Obsidian & Luminous Teal)
+val VaultPrimary = Color(0xFF4FDBC8)
+val VaultOnPrimary = Color(0xFF003731)
+val VaultPrimaryContainer = Color(0xFF14B8A6)
+val VaultOnPrimaryContainer = Color(0xFF00423B)
+val VaultPrimaryFixed = Color(0xFF71F8E4)
+val VaultPrimaryFixedDim = Color(0xFF4FDBC8)
+val VaultInversePrimary = Color(0xFF006B5F)
+
+val VaultSecondary = Color(0xFF4EDEA3)
+val VaultOnSecondary = Color(0xFF003824)
+val VaultSecondaryContainer = Color(0xFF00A572)
+val VaultOnSecondaryContainer = Color(0xFF00311F)
+val VaultSecondaryFixed = Color(0xFF6FFBBE)
+
+val VaultTertiary = Color(0xFFFFB2B7)
+val VaultOnTertiary = Color(0xFF67001B)
+val VaultTertiaryContainer = Color(0xFFFF7B88)
+val VaultOnTertiaryContainer = Color(0xFF7A0022)
+val VaultTertiaryFixed = Color(0xFFFFDADB)
+
+val VaultError = Color(0xFFFFB4AB)
+val VaultOnError = Color(0xFF690005)
+val VaultErrorContainer = Color(0xFF93000A)
+val VaultOnErrorContainer = Color(0xFFFFDAD6)
+
+val VaultBackground = Color(0xFF0B141E)
+val VaultOnBackground = Color(0xFFDAE3F1)
+val VaultSurface = Color(0xFF0B141E)
+val VaultOnSurface = Color(0xFFDAE3F1)
+val VaultOnSurfaceVariant = Color(0xFFBBCAC6)
+val VaultSurfaceVariant = Color(0xFF2D3640)
+
+val VaultSurfaceContainerLowest = Color(0xFF060F18)
+val VaultSurfaceContainerLow = Color(0xFF131C26)
+val VaultSurfaceContainer = Color(0xFF17202A)
+val VaultSurfaceContainerHigh = Color(0xFF222B35)
+val VaultSurfaceContainerHighest = Color(0xFF2D3640)
+val VaultSurfaceBright = Color(0xFF313A45)
+
+val VaultOutline = Color(0xFF859490)
+val VaultOutlineVariant = Color(0xFF3C4947)
+val VaultInverseSurface = Color(0xFFDAE3F1)
+val VaultInverseOnSurface = Color(0xFF28313C)
+
+// Light Theme Palette (Porcelain Slate & Deep Vault Teal)
+val VaultLightPrimary = Color(0xFF006B5F)
+val VaultLightOnPrimary = Color(0xFFFFFFFF)
+val VaultLightPrimaryContainer = Color(0xFF9DF2E4)
+val VaultLightOnPrimaryContainer = Color(0xFF002E28)
+val VaultLightPrimaryFixed = Color(0xFF006B5F)
+val VaultLightInversePrimary = Color(0xFF4FDBC8)
+
+val VaultLightSecondary = Color(0xFF007A4D)
+val VaultLightOnSecondary = Color(0xFFFFFFFF)
+val VaultLightSecondaryContainer = Color(0xFFA7F3D0)
+val VaultLightOnSecondaryContainer = Color(0xFF00331F)
+val VaultLightSecondaryFixed = Color(0xFF007A4D)
+
+val VaultLightTertiary = Color(0xFFC22742)
+val VaultLightOnTertiary = Color(0xFFFFFFFF)
+val VaultLightTertiaryContainer = Color(0xFFFFD6DC)
+val VaultLightOnTertiaryContainer = Color(0xFF5C0015)
+
+val VaultLightError = Color(0xFFBA1A1A)
+val VaultLightOnError = Color(0xFFFFFFFF)
+val VaultLightErrorContainer = Color(0xFFFFDAD6)
+val VaultLightOnErrorContainer = Color(0xFF410002)
+
+val VaultLightBackground = Color(0xFFF3F6FA)
+val VaultLightOnBackground = Color(0xFF0F1B26)
+val VaultLightSurface = Color(0xFFF3F6FA)
+val VaultLightOnSurface = Color(0xFF0F1B26)
+val VaultLightOnSurfaceVariant = Color(0xFF4A5B68)
+val VaultLightSurfaceVariant = Color(0xFFDDE5EE)
+
+val VaultLightSurfaceContainerLowest = Color(0xFFFFFFFF)
+val VaultLightSurfaceContainerLow = Color(0xFFFFFFFF)
+val VaultLightSurfaceContainer = Color(0xFFE9EFF5)
+val VaultLightSurfaceContainerHigh = Color(0xFFDFE7F0)
+val VaultLightSurfaceContainerHighest = Color(0xFFD4DEE9)
+val VaultLightSurfaceBright = Color(0xFF8EA1B4)
+
+val VaultLightOutline = Color(0xFF6B7C88)
+val VaultLightOutlineVariant = Color(0xFFC8D3DD)
+val VaultLightInverseSurface = Color(0xFF1E2934)
+val VaultLightInverseOnSurface = Color(0xFFF0F4F8)

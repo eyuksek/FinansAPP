@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface": "#dae3f1", "outline-variant": "#3c4947", "surface-tint": "#4fdbc8", "primary": "#4fdbc8", "secondary": "#4edea3", "surface-bright": "#313a45", "on-error": "#690005", "secondary-fixed-dim": "#4edea3", "tertiary-fixed": "#ffdadb", "on-primary-fixed-variant": "#005048", "secondary-fixed": "#6ffbbe", "inverse-primary": "#006b5f", "on-tertiary-container": "#7a0022", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#92002a", "outline": "#859490", "tertiary-container": "#ff7b88", "on-tertiary-fixed": "#40000d", "inverse-surface": "#dae3f1", "background": "#0b141e", "primary-container": "#14b8a6", "on-tertiary": "#67001b", "surface-container-high": "#222b35", "error-container": "#93000a", "on-secondary-container": "#00311f", "on-secondary-fixed-variant": "#005236", "tertiary": "#ffb2b7", "on-primary-fixed": "#00201c", "surface-container-low": "#131c26", "on-primary-container": "#00423b", "surface-container-highest": "#2d3640", "on-error-container": "#ffdad6", "tertiary-fixed-dim": "#ffb2b7", "secondary-container": "#00a572", "on-background": "#dae3f1", "on-secondary-fixed": "#002113", "on-secondary": "#003824", "on-surface-variant": "#bbcac6", "inverse-on-surface": "#28313c", "surface-container": "#17202a", "surface": "#0b141e", "primary-fixed-dim": "#4fdbc8", "surface-dim": "#0b141e", "primary-fixed": "#71f8e4", "surface-variant": "#2d3640", "on-primary": "#003731", "surface-container-lowest": "#060f18" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-xl": "2.25rem", "margin": "1.25rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1rem" }, fontFamily: { "headline-md": ["Manrope"], "label-sm": ["Hanken Grotesk"], "label-lg": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "headline-sm": ["Manrope"], "headline-lg-mobile": ["Manrope"], "label-md": ["Hanken Grotesk"], "headline-xl": ["Manrope"], "body-sm": ["Hanken Grotesk"], "headline-xl-mobile": ["Manrope"], "headline-lg": ["Manrope"] }, fontSize: { "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; background-color: #0b141e; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.25)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="text-primary font-headline-md tracking-tight font-bold">One</span><span class="text-on-surface-variant font-headline-sm">Vault</span></div><div class="flex items-center gap-space-xs"><button aria-label="Arama Yap" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Bildirimler" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all relative" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs shadow-[0_0_12px_rgba(79,219,200,0.3)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><section class="px-margin pt-space-md pb-space-sm"><h1 class="text-headline-lg font-headline-lg text-on-surface tracking-tight leading-tight select-none">Kayıtlar</h1></section><div class="flex flex-col w-full">
+<!-- Privacy & Filter Quick Controls Bar -->
+<div class="px-margin mb-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="text-label-md font-label-md text-on-surface-variant uppercase tracking-wider">Dönem Filtresi</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-space-sm rounded-full bg-surface-container hover:bg-surface-container-high active:scale-95 text-on-surface-variant flex items-center gap-1.5 transition-all" id="toggle-privacy-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" id="privacy-icon">visibility</span>
+<span class="text-label-sm font-label-sm font-semibold">Gizlilik</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container hover:bg-surface-container-high active:scale-95 text-primary flex items-center justify-center transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[19px]">tune</span>
+</button>
+</div>
+</div>
+<!-- Upper Viewing Region: Year & Month Selectors -->
+<div class="px-margin flex flex-col gap-space-sm mb-space-md">
+<!-- Year Selector Chips -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+<button class="year-chip px-space-md py-1 rounded-full bg-surface-container-high text-primary font-label-md text-label-md font-semibold transition-all" type="button">
+        2024
+      </button>
+<button class="year-chip px-space-md py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+        2023
+      </button>
+<button class="year-chip px-space-md py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+        2022
+      </button>
+<button class="year-chip px-space-md py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">
+        2021
+      </button>
+</div>
+<!-- Month Selector (Horizontal Scrollable Strip) -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="month-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-label-md transition-all" type="button">
+        Ocak
+      </button>
+<button class="month-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-label-md transition-all" type="button">
+        Şubat
+      </button>
+<button class="month-chip active-month shrink-0 px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container text-label-md font-label-md font-bold shadow-sm transition-all" type="button">
+        Mart
+      </button>
+<button class="month-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-label-md transition-all" type="button">
+        Nisan
+      </button>
+<button class="month-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-label-md transition-all" type="button">
+        Mayıs
+      </button>
+<button class="month-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-label-md transition-all" type="button">
+        Haziran
+      </button>
+<button class="month-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-label-md font-label-md transition-all" type="button">
+        Temmuz
+      </button>
+</div>
+</div>
+<!-- Segmented Tabs for Categories -->
+<div class="px-margin mb-space-md">
+<div class="p-1 rounded-full bg-surface-container-low flex items-center justify-between gap-1 shadow-sm">
+<button class="segment-tab flex-1 py-2 rounded-full text-center transition-all bg-surface-container-high text-on-surface shadow-sm" data-segment="all" type="button">
+<div class="flex items-center justify-center gap-1.5">
+<span class="text-label-md font-label-md font-semibold">Tümü</span>
+<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-surface-container text-on-surface-variant">28</span>
+</div>
+</button>
+<button class="segment-tab flex-1 py-2 rounded-full text-center text-on-surface-variant transition-all hover:text-on-surface" data-segment="expense" type="button">
+<div class="flex items-center justify-center gap-1.5">
+<span class="text-label-md font-label-md font-semibold">Gider</span>
+<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-container/30 text-tertiary">18</span>
+</div>
+</button>
+<button class="segment-tab flex-1 py-2 rounded-full text-center text-on-surface-variant transition-all hover:text-on-surface" data-segment="income" type="button">
+<div class="flex items-center justify-center gap-1.5">
+<span class="text-label-md font-label-md font-semibold">Gelir</span>
+<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-secondary-container/40 text-secondary">4</span>
+</div>
+</button>
+<button class="segment-tab flex-1 py-2 rounded-full text-center text-on-surface-variant transition-all hover:text-on-surface" data-segment="saving" type="button">
+<div class="flex items-center justify-center gap-1.5">
+<span class="text-label-md font-label-md font-semibold">Birikim</span>
+<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-primary-container/30 text-primary">6</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Total Summary Bar in Active Month -->
+<div class="px-margin mb-space-lg">
+<div class="rounded-xl p-space-md bg-surface-container flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[20px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Mart 2024 Net Akış</span>
+<span class="monetary-amount text-headline-sm font-headline-sm text-on-surface font-bold tracking-tight truncate">+₺50.550,00</span>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0 pl-2">
+<span class="text-label-sm font-label-sm text-secondary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> %14
+        </span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Önceki aya göre</span>
+</div>
+</div>
+</div>
+<!-- Records Chronological Stream -->
+<div class="flex flex-col gap-space-lg px-margin pb-space-xl">
+<!-- Group: Bugün, 24 Mart -->
+<div class="record-group flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-1 mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<h2 class="text-label-lg font-label-lg font-bold text-on-surface">Bugün, 24 Mart</h2>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">2 İşlem</span>
+</div>
+<!-- Record Card 1: Gider (Expense) -->
+<div class="record-card group flex flex-col rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high" data-type="expense">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md font-semibold text-on-surface truncate">Migros Sanal Market</span>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mt-0.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Market &amp; Gıda</span>
+<span>16:42</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex flex-col items-end">
+<span class="monetary-amount text-body-lg font-body-lg font-bold text-tertiary">-₺1.450,00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Kredi Kartı</span>
+</div>
+<button aria-label="Hızlı Menü" class="action-toggle-btn w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Quick Actions Drawer (Hidden by default, expands on tap) -->
+<div class="quick-actions-drawer hidden pt-space-sm mt-space-sm flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Detay
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Düzenle
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container/40 hover:bg-error-container text-error text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span> Sil
+          </button>
+</div>
+</div>
+<!-- Record Card 2: Birikim (Saving) -->
+<div class="record-card group flex flex-col rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high" data-type="saving">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">savings</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md font-semibold text-on-surface truncate">Gram Altın Alımı</span>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mt-0.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Kıymetli Maden</span>
+<span>11:15</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex flex-col items-end">
+<span class="monetary-amount text-body-lg font-body-lg font-bold text-primary">₺10.000,00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Kasa Hesabı</span>
+</div>
+<button aria-label="Hızlı Menü" class="action-toggle-btn w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="quick-actions-drawer hidden pt-space-sm mt-space-sm flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Detay
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Düzenle
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container/40 hover:bg-error-container text-error text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span> Sil
+          </button>
+</div>
+</div>
+</div>
+<!-- Group: Dün, 23 Mart -->
+<div class="record-group flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-1 mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<h2 class="text-label-lg font-label-lg font-bold text-on-surface">Dün, 23 Mart</h2>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">2 İşlem</span>
+</div>
+<!-- Record Card 3: Gelir (Income) -->
+<div class="record-card group flex flex-col rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high" data-type="income">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-xl bg-secondary-container/20 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md font-semibold text-on-surface truncate">Maaş Yatışı</span>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mt-0.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Düzenli Gelir</span>
+<span>08:30</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex flex-col items-end">
+<span class="monetary-amount text-body-lg font-body-lg font-bold text-secondary">+₺42.000,00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Vadesiz TL</span>
+</div>
+<button aria-label="Hızlı Menü" class="action-toggle-btn w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="quick-actions-drawer hidden pt-space-sm mt-space-sm flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Detay
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Düzenle
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container/40 hover:bg-error-container text-error text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span> Sil
+          </button>
+</div>
+</div>
+<!-- Record Card 4: Gider (Expense) -->
+<div class="record-card group flex flex-col rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high" data-type="expense">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">coffee</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md font-semibold text-on-surface truncate">Kronotrop Kahve</span>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mt-0.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Kafe &amp; Sosyal</span>
+<span>15:10</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex flex-col items-end">
+<span class="monetary-amount text-body-lg font-body-lg font-bold text-tertiary">-₺165,00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Temassız Kart</span>
+</div>
+<button aria-label="Hızlı Menü" class="action-toggle-btn w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="quick-actions-drawer hidden pt-space-sm mt-space-sm flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Detay
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Düzenle
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container/40 hover:bg-error-container text-error text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span> Sil
+          </button>
+</div>
+</div>
+</div>
+<!-- Group: 21 Mart Perşembe -->
+<div class="record-group flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-1 mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<h2 class="text-label-lg font-label-lg font-bold text-on-surface">21 Mart Perşembe</h2>
+</div>
+<span class="text-label-sm font-label-sm text-on-surface-variant">1 İşlem</span>
+</div>
+<!-- Record Card 5: Gider (Expense - Faturalar) -->
+<div class="record-card group flex flex-col rounded-xl bg-surface-container p-space-md shadow-sm transition-all hover:bg-surface-container-high" data-type="expense">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-11 h-11 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">electric_bolt</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-body-md font-body-md font-semibold text-on-surface truncate">Enerjisa Elektrik Faturası</span>
+<div class="flex items-center gap-2 text-label-sm font-label-sm text-on-surface-variant mt-0.5">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Faturalar</span>
+<span>10:04</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0">
+<div class="flex flex-col items-end">
+<span class="monetary-amount text-body-lg font-body-lg font-bold text-tertiary">-₺680,00</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">Otomatik Ödeme</span>
+</div>
+<button aria-label="Hızlı Menü" class="action-toggle-btn w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-colors" type="button">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="quick-actions-drawer hidden pt-space-sm mt-space-sm flex items-center justify-end gap-space-xs">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span> Detay
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span> Düzenle
+          </button>
+<button class="px-3 py-1.5 rounded-lg bg-error-container/40 hover:bg-error-container text-error text-label-sm font-label-sm font-semibold flex items-center gap-1 transition-all" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span> Sil
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Floating Ergonomic Action Zone (Thumb Area) -->
+<div class="fixed bottom-20 right-margin z-40">
+<button aria-label="Yeni Kayıt Ekle" class="h-14 px-5 rounded-full bg-primary-container hover:bg-primary active:scale-95 text-on-primary-container font-label-lg font-label-lg font-bold flex items-center gap-2 shadow-xl transition-all" type="button">
+<span class="material-symbols-outlined text-[24px]">add</span>
+<span>Yeni Kayıt</span>
+</button>
+</div>
+</div>
+<script>
+  (function initRecordsHistoryMicroInteractions() {
+    // 1. Quick Action Accordions for Cards
+    const cards = document.querySelectorAll('.record-card');
+    cards.forEach(card => {
+      const toggleBtn = card.querySelector('.action-toggle-btn');
+      const drawer = card.querySelector('.quick-actions-drawer');
+
+      if (toggleBtn && drawer) {
+        toggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isHidden = drawer.classList.contains('hidden');
+          
+          // Close other drawers for cleanliness
+          document.querySelectorAll('.quick-actions-drawer').forEach(d => d.classList.add('hidden'));
+          
+          if (isHidden) {
+            drawer.classList.remove('hidden');
+          }
+        });
+      }
+
+      // Tap card anywhere to indicate detail entry navigation feel
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('.action-toggle-btn') && !e.target.closest('.quick-actions-drawer')) {
+          card.classList.add('scale-[0.98]');
+          setTimeout(() => card.classList.remove('scale-[0.98]'), 120);
+        }
+      });
+    });
+
+    // 2. Segmented Tab Filtering
+    const segmentTabs = document.querySelectorAll('.segment-tab');
+    segmentTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        segmentTabs.forEach(t => {
+          t.classList.remove('bg-surface-container-high', 'text-on-surface');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-surface-container-high', 'text-on-surface');
+        tab.classList.remove('text-on-surface-variant');
+
+        const segment = tab.dataset.segment;
+        cards.forEach(card => {
+          if (segment === 'all' || card.dataset.type === segment) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // Hide empty groups dynamically
+        document.querySelectorAll('.record-group').forEach(group => {
+          const visibleChildCards = Array.from(group.querySelectorAll('.record-card')).filter(c => c.style.display !== 'none');
+          group.style.display = visibleChildCards.length > 0 ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // 3. Month & Year Chip Selection
+    const monthChips = document.querySelectorAll('.month-chip');
+    monthChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        monthChips.forEach(c => {
+          c.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+          c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        chip.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      });
+    });
+
+    const yearChips = document.querySelectorAll('.year-chip');
+    yearChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        yearChips.forEach(c => {
+          c.classList.remove('bg-surface-container-high', 'text-primary', 'font-semibold');
+          c.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        });
+        chip.classList.add('bg-surface-container-high', 'text-primary', 'font-semibold');
+        chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+      });
+    });
+
+    // 4. Privacy Balances Obfuscation Feature
+    const privacyBtn = document.getElementById('toggle-privacy-btn');
+    const privacyIcon = document.getElementById('privacy-icon');
+    let isObfuscated = false;
+
+    if (privacyBtn) {
+      privacyBtn.addEventListener('click', () => {
+        isObfuscated = !isObfuscated;
+        const amountElements = document.querySelectorAll('.monetary-amount');
+
+        amountElements.forEach(el => {
+          if (!el.dataset.rawText) {
+            el.dataset.rawText = el.textContent;
+          }
+          if (isObfuscated) {
+            el.textContent = '••••••';
+          } else {
+            el.textContent = el.dataset.rawText;
+          }
+        });
+
+        privacyIcon.textContent = isObfuscated ? 'visibility_off' : 'visibility';
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-low/90 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.4)]" data-active-classes="text-primary font-semibold [&amp;&gt;.tab-indicator]:bg-primary-container/20 [&amp;&gt;.tab-indicator&gt;.tab-icon]:text-primary [&amp;&gt;.tab-indicator]:w-14 [&amp;&gt;.tab-indicator]:shadow-[0_0_16px_rgba(20,184,166,0.25)]"><div class="flex items-center justify-around h-16 px-space-xs max-w-lg mx-auto"><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="ana-sayfa" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">grid_view</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Ana Sayfa</span></a><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="kayitlar" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">history</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Kayıtlar</span></a><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="analiz" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">bar_chart_4_bars</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Analiz</span></a><a class="group flex flex-col items-center justify-center gap-0.5 flex-1 h-full text-on-surface-variant transition-all select-none" data-path="ayarlar" href="#"><div class="tab-indicator w-10 h-8 rounded-full flex items-center justify-center transition-all duration-300"><span class="tab-icon material-symbols-outlined text-[22px] transition-transform duration-200 group-active:scale-90">tune</span></div><span class="text-label-sm font-label-sm tracking-wide mt-0.5">Ayarlar</span></a></div></nav></body></html>

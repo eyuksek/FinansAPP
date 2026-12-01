@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-surface": "#dae3f1", "outline-variant": "#3c4947", "surface-tint": "#4fdbc8", "primary": "#4fdbc8", "secondary": "#4edea3", "surface-bright": "#313a45", "on-error": "#690005", "secondary-fixed-dim": "#4edea3", "tertiary-fixed": "#ffdadb", "on-primary-fixed-variant": "#005048", "secondary-fixed": "#6ffbbe", "inverse-primary": "#006b5f", "on-tertiary-container": "#7a0022", "error": "#ffb4ab", "on-tertiary-fixed-variant": "#92002a", "outline": "#859490", "tertiary-container": "#ff7b88", "on-tertiary-fixed": "#40000d", "inverse-surface": "#dae3f1", "background": "#0b141e", "primary-container": "#14b8a6", "on-tertiary": "#67001b", "surface-container-high": "#222b35", "error-container": "#93000a", "on-secondary-container": "#00311f", "on-secondary-fixed-variant": "#005236", "tertiary": "#ffb2b7", "on-primary-fixed": "#00201c", "surface-container-low": "#131c26", "on-primary-container": "#00423b", "surface-container-highest": "#2d3640", "on-error-container": "#ffdad6", "tertiary-fixed-dim": "#ffb2b7", "secondary-container": "#00a572", "on-background": "#dae3f1", "on-secondary-fixed": "#002113", "on-secondary": "#003824", "on-surface-variant": "#bbcac6", "inverse-on-surface": "#28313c", "surface-container": "#17202a", "surface": "#0b141e", "primary-fixed-dim": "#4fdbc8", "surface-dim": "#0b141e", "primary-fixed": "#71f8e4", "surface-variant": "#2d3640", "on-primary": "#003731", "surface-container-lowest": "#060f18" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "space-xl": "2.25rem", "margin": "1.25rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1rem" }, fontFamily: { "headline-md": ["Manrope"], "label-sm": ["Hanken Grotesk"], "label-lg": ["Hanken Grotesk"], "body-lg": ["Hanken Grotesk"], "body-md": ["Hanken Grotesk"], "headline-sm": ["Manrope"], "headline-lg-mobile": ["Manrope"], "label-md": ["Hanken Grotesk"], "headline-xl": ["Manrope"], "body-sm": ["Hanken Grotesk"], "headline-xl-mobile": ["Manrope"], "headline-lg": ["Manrope"] }, fontSize: { "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg-mobile": ["26px", { "lineHeight": "34px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "fontWeight": "700" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; background-color: #0b141e; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.25)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><button aria-label="Geri Dön" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all -ml-2" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h2 class="text-headline-sm font-headline-sm text-on-surface truncate">İşlem Detayı</h2></div><div class="flex items-center gap-space-xs"><button aria-label="Seçenekler" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">more_vert</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center ml-space-xs shadow-[0_0_12px_rgba(79,219,200,0.3)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full pb-8">
+<!-- Samsung One UI Viewing Header Area -->
+<section class="px-margin pt-2 pb-6 flex flex-col items-start select-none">
+<div class="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-high text-primary mb-3 shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Gizli • Cihaz İçi Üretim</span>
+</div>
+<h1 class="text-headline-xl-mobile font-headline-xl-mobile text-on-surface tracking-tight mb-2">
+      Dışa Aktarma
+    </h1>
+<p class="text-body-md font-body-md text-on-surface-variant max-w-sm">
+      Finansal kayıtlarınızı yedekleyin veya analiz araçlarına anında aktarın.
+    </p>
+</section>
+<!-- Interaction Container (Lower Thumb Reach) -->
+<div class="flex flex-col px-margin gap-space-lg">
+<!-- Kapsam Seçenekleri (Timeframe Scope) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<label class="text-label-lg font-label-lg text-on-surface font-semibold">
+          Zaman Aralığı Kapsamı
+        </label>
+<span class="text-label-sm font-label-sm text-primary">4 Seçenek</span>
+</div>
+<div class="flex flex-col gap-2.5" id="scope-selector-group">
+<!-- Option 1: Tüm Veriler -->
+<label class="relative flex items-center justify-between p-4 rounded-xl bg-surface-container-low cursor-pointer transition-all duration-200 active:scale-[0.99] shadow-sm" onclick="selectScope('all')">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">database</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface">Tüm Verileri Dışa Aktar</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Tüm geçmiş gelir, gider ve birikim hareketleri</span>
+</div>
+</div>
+<div class="scope-radio-indicator w-6 h-6 rounded-full bg-primary flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-on-primary text-[16px] font-bold">check</span>
+</div>
+<input checked="" class="sr-only" name="scope_option" type="radio" value="all"/>
+</label>
+<!-- Option 2: Seçilen Ay -->
+<div class="flex flex-col rounded-xl bg-surface-container-low overflow-hidden transition-all duration-200 shadow-sm">
+<label class="relative flex items-center justify-between p-4 cursor-pointer active:scale-[0.99]" onclick="selectScope('month')">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface">Seçilen Ayı Dışa Aktar</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant" id="selected-month-label">Mart 2024 • 84 İşlem</span>
+</div>
+</div>
+<div class="scope-radio-indicator w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-transparent text-[16px] font-bold">check</span>
+</div>
+<input class="sr-only" name="scope_option" type="radio" value="month"/>
+</label>
+<!-- Dynamic Month Picker Sub-tray -->
+<div class="hidden px-4 pb-4 pt-1 flex items-center gap-2" id="tray-month">
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm active:scale-95 transition-all" type="button">Şubat 2024</button>
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold shadow-sm" type="button">Mart 2024</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm active:scale-95 transition-all" type="button">Nisan 2024</button>
+</div>
+</div>
+<!-- Option 3: Seçilen Yıl -->
+<label class="relative flex items-center justify-between p-4 rounded-xl bg-surface-container-low cursor-pointer transition-all duration-200 active:scale-[0.99] shadow-sm" onclick="selectScope('year')">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface">Seçilen Yılı Dışa Aktar</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">2024 Yılı • Mali Konsolidasyon</span>
+</div>
+</div>
+<div class="scope-radio-indicator w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-transparent text-[16px] font-bold">check</span>
+</div>
+<input class="sr-only" name="scope_option" type="radio" value="year"/>
+</label>
+<!-- Option 4: Belirli Tarih Aralığı -->
+<div class="flex flex-col rounded-xl bg-surface-container-low overflow-hidden transition-all duration-200 shadow-sm">
+<label class="relative flex items-center justify-between p-4 cursor-pointer active:scale-[0.99]" onclick="selectScope('custom')">
+<div class="flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[22px]">date_range</span>
+</div>
+<div class="flex flex-col">
+<span class="text-label-lg font-label-lg text-on-surface">Belirli Tarih Aralığı</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant">Özelleştirilmiş başlangıç ve bitiş tarihi</span>
+</div>
+</div>
+<div class="scope-radio-indicator w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-transparent text-[16px] font-bold">check</span>
+</div>
+<input class="sr-only" name="scope_option" type="radio" value="custom"/>
+</label>
+<!-- Custom Date Input Fields -->
+<div class="hidden px-4 pb-4 pt-1 grid grid-cols-2 gap-2.5" id="tray-custom">
+<div class="bg-surface-container-high p-3 rounded-lg flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Başlangıç</span>
+<span class="text-body-sm font-body-sm text-on-surface font-semibold">01.01.2024</span>
+</div>
+<div class="bg-surface-container-high p-3 rounded-lg flex flex-col gap-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant">Bitiş</span>
+<span class="text-body-sm font-body-sm text-on-surface font-semibold">31.03.2024</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dosya Formatı Seçenekleri (Format Pills) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<label class="text-label-lg font-label-lg text-on-surface font-semibold">
+          Dosya Formatı
+        </label>
+<span class="text-label-sm font-label-sm text-on-surface-variant">UTF-8 Destekli</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5" id="format-selector-group">
+<!-- CSV Format -->
+<button class="flex flex-col items-start p-3.5 rounded-xl bg-surface-container-high text-primary transition-all duration-200 active:scale-95 shadow-sm text-left" id="format-card-csv" onclick="selectFormat('csv')" type="button">
+<div class="w-8 h-8 rounded-lg bg-surface-container-highest flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[20px]">table_chart</span>
+</div>
+<span class="text-label-lg font-label-lg font-bold">CSV</span>
+<span class="text-label-sm font-label-sm opacity-80 mt-0.5">.csv</span>
+<span class="text-label-sm font-label-sm opacity-60 mt-1 line-clamp-1">Ham Tablo</span>
+</button>
+<!-- Excel Format -->
+<button class="flex flex-col items-start p-3.5 rounded-xl bg-surface-container-low text-on-surface transition-all duration-200 active:scale-95 shadow-sm text-left" id="format-card-xlsx" onclick="selectFormat('xlsx')" type="button">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center mb-3 text-secondary">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+</div>
+<span class="text-label-lg font-label-lg font-bold">Excel</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">.xlsx</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-1 line-clamp-1">Biçimli Tablo</span>
+</button>
+<!-- JSON Format -->
+<button class="flex flex-col items-start p-3.5 rounded-xl bg-surface-container-low text-on-surface transition-all duration-200 active:scale-95 shadow-sm text-left" id="format-card-json" onclick="selectFormat('json')" type="button">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center mb-3 text-tertiary">
+<span class="material-symbols-outlined text-[20px]">code_blocks</span>
+</div>
+<span class="text-label-lg font-label-lg font-bold">JSON</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">.json</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant mt-1 line-clamp-1">Geliştirici &amp; Yedek</span>
+</button>
+</div>
+</section>
+<!-- Context Card: Veri Güvenliği ve Şifreleme Notu -->
+<section class="rounded-xl bg-surface-container-low p-4 flex items-start gap-3.5 shadow-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex-shrink-0 flex items-center justify-center text-primary mt-0.5">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">enhanced_encryption</span>
+</div>
+<div class="flex flex-col gap-1 min-w-0">
+<span class="text-label-lg font-label-lg text-on-surface font-semibold">Cihaz İçi AES-256 Şifreleme</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant">
+          Verileriniz tamamen cihazınızda şifrelenerek üretilir; üçüncü taraf sunuculara veya harici analitik ağlarına iletilmez.
+        </p>
+</div>
+</section>
+<!-- Primary Action Button (Lower Ergonomic Target) -->
+<div class="pt-2 flex flex-col gap-2">
+<button class="w-full h-14 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center gap-2.5 font-headline-sm text-headline-sm font-bold shadow-lg shadow-primary-container/20 active:scale-[0.98] transition-all" id="export-trigger-btn" onclick="triggerExportFlow()" type="button">
+<span class="material-symbols-outlined text-[24px]">ios_share</span>
+<span>Dosyayı Oluştur ve Dışa Aktar</span>
+</button>
+<!-- Toast/Status Feedback Notification -->
+<div class="opacity-0 transition-opacity duration-300 flex items-center justify-center gap-2 py-2 text-secondary font-label-md text-label-md" id="export-feedback">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Dışa aktarma paketi hazırlandı (1.4 MB)</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function selectScope(type) {
+    const labels = document.querySelectorAll('#scope-selector-group label');
+    const trays = {
+      'month': document.getElementById('tray-month'),
+      'custom': document.getElementById('tray-custom')
+    };
+
+    // Close all sub-trays
+    if (trays.month) trays.month.classList.add('hidden');
+    if (trays.custom) trays.custom.classList.add('hidden');
+
+    labels.forEach((label) => {
+      const radio = label.querySelector('input[type="radio"]');
+      const indicator = label.querySelector('.scope-radio-indicator');
+      const icon = indicator ? indicator.querySelector('.material-symbols-outlined') : null;
+      const leadingIcon = label.querySelector('.rounded-full:first-child');
+
+      if (radio && radio.value === type) {
+        radio.checked = true;
+        if (indicator) {
+          indicator.classList.remove('bg-surface-container-highest');
+          indicator.classList.add('bg-primary');
+        }
+        if (icon) {
+          icon.classList.remove('text-transparent');
+          icon.classList.add('text-on-primary');
+        }
+        if (leadingIcon) {
+          leadingIcon.classList.add('text-primary');
+          leadingIcon.classList.remove('text-on-surface-variant');
+        }
+      } else {
+        if (radio) radio.checked = false;
+        if (indicator) {
+          indicator.classList.remove('bg-primary');
+          indicator.classList.add('bg-surface-container-highest');
+        }
+        if (icon) {
+          icon.classList.remove('text-on-primary');
+          icon.classList.add('text-transparent');
+        }
+        if (leadingIcon) {
+          leadingIcon.classList.remove('text-primary');
+          leadingIcon.classList.add('text-on-surface-variant');
+        }
+      }
+    });
+
+    if (trays[type]) {
+      trays[type].classList.remove('hidden');
+    }
+  }
+
+  function selectFormat(fmt) {
+    const formats = ['csv', 'xlsx', 'json'];
+    formats.forEach((f) => {
+      const card = document.getElementById(`format-card-${f}`);
+      if (!card) return;
+      if (f === fmt) {
+        card.classList.remove('bg-surface-container-low', 'text-on-surface');
+        card.classList.add('bg-surface-container-high', 'text-primary');
+      } else {
+        card.classList.remove('bg-surface-container-high', 'text-primary');
+        card.classList.add('bg-surface-container-low', 'text-on-surface');
+      }
+    });
+  }
+
+  function triggerExportFlow() {
+    const btn = document.getElementById('export-trigger-btn');
+    const feedback = document.getElementById('export-feedback');
+    if (!btn || !feedback) return;
+
+    btn.disabled = true;
+    const originalContent = btn.innerHTML;
+    btn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[24px]">progress_activity</span><span>Paketleniyor...</span>`;
+
+    setTimeout(() => {
+      btn.innerHTML = originalContent;
+      btn.disabled = false;
+      feedback.classList.remove('opacity-0');
+      feedback.classList.add('opacity-100');
+      setTimeout(() => {
+        feedback.classList.remove('opacity-100');
+        feedback.classList.add('opacity-0');
+      }, 3500);
+    }, 1200);
+  }
+</script></main></body></html>
