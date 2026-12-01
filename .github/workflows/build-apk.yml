@@ -1,0 +1,64 @@
+name: Build OneVault APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-apk:
+    name: OneVault Debug APK Oluştur
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu İndir (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Java 17 Kurulumu
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: İmzalama Anahtarını Hazırla (debug.keystore)
+        run: |
+          if [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Android SDK Lisanslarını Onayla
+        run: |
+          SDK_MANAGER=$(find "${ANDROID_HOME}/cmdline-tools" -name sdkmanager -type f | head -n 1 || true)
+          if [ -n "$SDK_MANAGER" ]; then
+            yes | "$SDK_MANAGER" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Gradle 9.3.1 Kurulumu
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: APK Derle (assembleDebug)
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: APK Dosyasını Paketle
+        run: |
+          mkdir -p apk-output
+          cp app/build/outputs/apk/debug/app-debug.apk apk-output/OneVault.apk
+
+      - name: OneVault APK İndirme Paketi Yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: OneVault-APK
+          path: apk-output/OneVault.apk
+          retention-days: 30
