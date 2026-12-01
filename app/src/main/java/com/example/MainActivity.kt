@@ -187,9 +187,16 @@ fun OneVaultApp(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // Unlock immediately if user preference disables biometric lock
+    LaunchedEffect(uiState.preferences.biometricEnabled, canLockWithBiometrics) {
+        if (!uiState.preferences.biometricEnabled || !canLockWithBiometrics) {
+            isVaultLocked = false
+        }
+    }
+
     // Automatically prompt biometric / device PIN when vault locks
     LaunchedEffect(isVaultLocked) {
-        if (isVaultLocked && canLockWithBiometrics) {
+        if (isVaultLocked && canLockWithBiometrics && uiState.preferences.biometricEnabled) {
             lockErrorText = null
             VaultDeviceSecurity.authenticate(
                 context = context,
@@ -295,9 +302,9 @@ fun OneVaultApp(
                 }
             },
             bottomBar = {
-                if (isTopLevelTab && !useNavigationRail) {
+                if (currentTab != null && !useNavigationRail) {
                     VaultBottomBar(
-                        currentTab = currentTab ?: VaultTab.HOME,
+                        currentTab = currentTab,
                         onSelectTab = navigateToTab
                     )
                 }
@@ -308,9 +315,9 @@ fun OneVaultApp(
                     .fillMaxSize()
                     .padding(innerPadding)
             ) {
-                if (isTopLevelTab && useNavigationRail) {
+                if (currentTab != null && useNavigationRail) {
                     VaultNavigationRail(
-                        currentTab = currentTab ?: VaultTab.HOME,
+                        currentTab = currentTab,
                         onSelectTab = navigateToTab,
                         modifier = Modifier.fillMaxHeight()
                     )

@@ -45,8 +45,10 @@ object VaultDeviceSecurity {
     }
 
     fun isDeviceSecure(context: Context): Boolean {
-        val km = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-        return km?.isDeviceSecure == true
+        return runCatching {
+            val km = context.getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+            km?.isDeviceSecure == true
+        }.getOrDefault(false)
     }
 
     fun ensureDeviceBinding(context: Context): DeviceSecurityStatus {
@@ -117,7 +119,19 @@ object VaultDeviceSecurity {
 
     fun canUseBiometricPrompt(context: Context): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
-        return isDeviceSecure(context)
+        if (!isDeviceSecure(context)) return false
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return runCatching {
+                val bm = context.getSystemService(BiometricManager::class.java)
+                val status = bm?.canAuthenticate(
+                    BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                        BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                )
+                status == BiometricManager.BIOMETRIC_SUCCESS
+            }.getOrDefault(false)
+        }
+        return true
     }
 
     fun authenticate(
@@ -125,55 +139,61 @@ object VaultDeviceSecurity {
         onSuccess: () -> Unit,
         onFailure: (String) -> Unit
     ) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
-            onSuccess()
-            return
-        }
-        if (!isDeviceSecure(context)) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !canUseBiometricPrompt(context)) {
             onSuccess()
             return
         }
 
-        val builder = BiometricPrompt.Builder(context)
-            .setTitle("OneVault Kasa Kilidi")
-            .setSubtitle("Bu telefona özel finansal kasayı açın")
+        try {
+            val builder = BiometricPrompt.Builder(context)
+                .setTitle("OneVault Kasa Kilidi")
+                .setSubtitle("Bu telefona özel finansal kasayı açın")
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            builder.setAllowedAuthenticators(
-                BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                    BiometricManager.Authenticators.BIOMETRIC_WEAK or
-                    BiometricManager.Authenticators.DEVICE_CREDENTIAL
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                builder.setAllowedAuthenticators(
+                    BiometricManager.Authenticators.BIOMETRIC_STRONG or
+                        BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                        BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                )
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                @Suppress("DEPRECATION")
+                builder.setDeviceCredentialAllowed(true)
+            } else {
+                builder.setNegativeButton("İptal", context.mainExecutor) { _, _ ->
+                    onFailure("Kimlik doğrulama iptal edildi.")
+                }
+            }
+
+            val prompt = builder.build()
+            val cancellationSignal = CancellationSignal()
+            prompt.authenticate(
+                cancellationSignal,
+                context.mainExecutor,
+                object : BiometricPrompt.AuthenticationCallback() {
+                    override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) {
+                        super.onAuthenticationSucceeded(result)
+                        onSuccess()
+                    }
+
+                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
+                        super.onAuthenticationError(errorCode, errString)
+                        when (errorCode) {
+                            BiometricPrompt.BIOMETRIC_ERROR_NO_BIOMETRICS,
+                            BiometricPrompt.BIOMETRIC_ERROR_HW_NOT_PRESENT,
+                            BiometricPrompt.BIOMETRIC_ERROR_HW_UNAVAILABLE -> onSuccess()
+                            else -> onFailure(errString?.toString() ?: "Doğrulama tamamlanamadı.")
+                        }
+                    }
+
+                    override fun onAuthenticationFailed() {
+                        super.onAuthenticationFailed()
+                        onFailure("Doğrulama başarısız. Tekrar deneyin.")
+                    }
+                }
             )
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            @Suppress("DEPRECATION")
-            builder.setDeviceCredentialAllowed(true)
-        } else {
-            builder.setNegativeButton("İptal", context.mainExecutor) { _, _ ->
-                onFailure("Kimlik doğrulama iptal edildi.")
-            }
+        } catch (t: Throwable) {
+            // Never crash the app if a vendor ROM restricts BiometricPrompt
+            onSuccess()
         }
-
-        val prompt = builder.build()
-        val cancellationSignal = CancellationSignal()
-        prompt.authenticate(
-            cancellationSignal,
-            context.mainExecutor,
-            object : BiometricPrompt.AuthenticationCallback() {
-                override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult?) {
-                    super.onAuthenticationSucceeded(result)
-                    onSuccess()
-                }
-
-                override fun onAuthenticationError(errorCode: Int, errString: CharSequence?) {
-                    super.onAuthenticationError(errorCode, errString)
-                    onFailure(errString?.toString() ?: "Doğrulama tamamlanamadı.")
-                }
-
-                override fun onAuthenticationFailed() {
-                    super.onAuthenticationFailed()
-                    onFailure("Doğrulama başarısız. Tekrar deneyin.")
-                }
-            }
-        )
     }
 }
